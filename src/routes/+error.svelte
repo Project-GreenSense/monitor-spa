@@ -30,7 +30,7 @@
 	<title>{status} — {heading} | GreenSense</title>
 </svelte:head>
 
-<div class="flex h-full w-full items-center justify-center p-6">
+<div class="select-none flex h-full w-full items-center justify-center p-6">
 	<div
 		role="alert"
 		class="flex w-full max-w-md flex-col items-center gap-6 rounded-2xl border border-slate-200 bg-white p-8 text-center shadow-sm sm:p-10"
