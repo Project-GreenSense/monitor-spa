@@ -40,7 +40,7 @@
 	}
 </script>
 
-<div id="devices" class="flex flex-col items-center justify-center p-4">
+<div id="devices" class="select-none flex flex-col items-center justify-center p-4">
 	<div class="flex w-full gap-3 rounded-t-2xl bg-white pt-4 pb-4 pl-4">
 		<div
 			class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-emerald-200/70 bg-emerald-50 text-emerald-600"
