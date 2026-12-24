@@ -54,7 +54,7 @@
 	<link rel="icon" href={favicon} />
 </svelte:head>
 
-<div class="flex h-dvh overflow-hidden">
+<div class="select-none flex h-dvh overflow-hidden">
 	<Sidebar />
 	<div class="flex min-h-0 min-w-0 flex-1 flex-col">
 		<Topbar />

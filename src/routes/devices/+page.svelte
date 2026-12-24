@@ -24,7 +24,6 @@
 	const selectedVidPid = $derived(globalManager.selectedVidPid);
 	const isConnected = $derived(globalManager.isConnected);
 	const baudRate = $derived(globalManager.baudRate);
-	const pinStatus = $derived(globalManager.pinStatus);
 	let pin = $state('');
 	const pinValid = $derived(/^\d+$/.test(pin) && Number.isSafeInteger(Number(pin)));
 
@@ -39,15 +38,9 @@
 	function disconnectDevice() {
 		void globalManager.disconnectDevice();
 	}
-
-	function sendPin() {
-		if (!pinValid) return;
-		globalManager.sendPin(Number(pin));
-		pin = '';
-	}
 </script>
 
-<div id="devices" class="flex flex-col items-center justify-center p-4">
+<div id="devices" class="select-none flex flex-col items-center justify-center p-4">
 	<div class="flex w-full gap-3 rounded-t-2xl bg-white pt-4 pb-4 pl-4">
 		<div
 			class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-emerald-200/70 bg-emerald-50 text-emerald-600"
@@ -265,58 +258,6 @@
 					</dl>
 
 					{#if isConnected}
-						<div class="mt-4 flex items-stretch gap-2">
-							<div
-								class="flex min-w-0 flex-1 flex-col justify-center gap-0.5 rounded-xl border border-slate-200 bg-white px-3 py-2 transition-colors focus-within:border-emerald-500 focus-within:ring-2 focus-within:ring-emerald-500/20"
-								class:pin-correct={pinStatus === 'authorised'}
-								class:pin-incorrect={pinStatus === 'unauthorised'}
-							>
-								<div class="pointer-events-none flex items-center justify-between gap-2">
-									<label for="device-pin" class="text-[10px] font-semibold text-slate-500">
-										User PIN
-									</label>
-									<span
-										class="text-[10px] font-semibold {pinStatus === 'authorised'
-											? 'text-emerald-700'
-											: pinStatus === 'unauthorised'
-												? 'text-red-600'
-												: pinStatus === 'pending'
-													? 'text-amber-600'
-													: 'text-slate-400'}"
-									>
-										{#if pinStatus === 'authorised'}
-											Authorised
-										{:else if pinStatus === 'unauthorised'}
-											Unauthorised
-										{:else if pinStatus === 'pending'}
-											Waiting…
-										{:else}
-											Not verified
-										{/if}
-									</span>
-								</div>
-								<input
-									id="device-pin"
-									type="text"
-									inputmode="numeric"
-									autocomplete="one-time-code"
-									placeholder="Enter PIN"
-									bind:value={pin}
-									onkeydown={(event) => {
-										if (event.key === 'Enter') sendPin();
-									}}
-									class="w-full bg-transparent font-mono text-xs text-slate-800 outline-none placeholder:font-sans placeholder:text-slate-400"
-								/>
-							</div>
-							<button
-								type="button"
-								onclick={sendPin}
-								disabled={!pinValid}
-								class="inline-flex items-center justify-center rounded-xl bg-emerald-600 px-3.5 text-xs font-semibold text-white transition-colors hover:bg-emerald-700 disabled:cursor-not-allowed disabled:opacity-45"
-							>
-								Send
-							</button>
-						</div>
 						<button
 							type="button"
 							onclick={disconnectDevice}
@@ -361,37 +302,3 @@
 		</aside>
 	</div>
 </div>
-
-<style>
-	.pin-correct {
-		animation: pin-correct-pulse 1.4s ease-in-out infinite;
-	}
-
-	.pin-incorrect {
-		animation: pin-incorrect-pulse 0.9s ease-in-out infinite;
-	}
-
-	@keyframes pin-correct-pulse {
-		0%,
-		100% {
-			border-color: rgb(16 185 129);
-			box-shadow: 0 0 0 0 rgb(16 185 129 / 0.35);
-		}
-		50% {
-			border-color: rgb(52 211 153);
-			box-shadow: 0 0 0 4px rgb(16 185 129 / 0.15);
-		}
-	}
-
-	@keyframes pin-incorrect-pulse {
-		0%,
-		100% {
-			border-color: rgb(239 68 68);
-			box-shadow: 0 0 0 0 rgb(239 68 68 / 0.4);
-		}
-		50% {
-			border-color: rgb(248 113 113);
-			box-shadow: 0 0 0 4px rgb(239 68 68 / 0.18);
-		}
-	}
-</style>
